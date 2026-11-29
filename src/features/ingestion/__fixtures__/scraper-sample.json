@@ -1,0 +1,141 @@
+[
+  {
+    "id": "synthetic-1",
+    "data": {
+      "image": "https://media.eltiempo.pe/ejemplo/lluvia-1.webp",
+      "title": "Ejemplo: lluvias intensas acumulan agua en zonas bajas",
+      "published": "2026-11-28T00:00:00.000Z",
+      "author": "Redacción de ejemplo",
+      "leader": "Ejemplo sintético para pruebas. Este texto no proviene de ningún medio: imita la forma de un extracto real para comprobar la normalización. Describe lluvias intensas que acumulan agua en zonas bajas de la ciudad, donde no existe un sistema de drenaje pluvial. Las autoridades locales evalúan la situación y piden a los vecinos mantenerse informados por los canales oficiales.",
+      "postUrl": "https://eltiempo.pe/local/ejemplo-sintetico-lluvias-intensas/"
+    },
+    "relevanceScore": 7,
+    "matchedCategories": [
+      "CLIMA_LLUVIAS",
+      "INUNDACIONES_HIDROLOGIA"
+    ],
+    "matchedKeywords": [
+      "lluvias",
+      "cuencas ciegas"
+    ],
+    "locations": [
+      "piura",
+      "castilla",
+      "veintiseis de octubre",
+      "lagunas",
+      "el chilcal",
+      "ignacio merino"
+    ]
+  },
+  {
+    "id": "synthetic-2",
+    "data": {
+      "image": "https://media.eltiempo.pe/ejemplo/lluvia-2.webp",
+      "title": "Ejemplo: viviendas afectadas tras varios días de lluvia",
+      "published": "2026-11-28T00:00:00.000Z",
+      "author": "Redacción de ejemplo",
+      "leader": "Ejemplo sintético para pruebas. Varias viviendas presentan daños después de varios días de lluvia y se evalúa la declaratoria de emergencia.",
+      "postUrl": "https://eltiempo.pe/local/ejemplo-sintetico-viviendas-afectadas/"
+    },
+    "relevanceScore": 5,
+    "matchedCategories": [
+      "CLIMA_LLUVIAS",
+      "IMPACTO_SERVICIOS_INFRAESTRUCTURA"
+    ],
+    "matchedKeywords": [
+      "lluvias",
+      "emergencia"
+    ],
+    "locations": [
+      "piura",
+      "paita",
+      "sullana",
+      "castilla",
+      "tambogrande",
+      "veintiseis de octubre",
+      "chulucanas",
+      "el alto",
+      "ignacio merino",
+      "alto piura"
+    ]
+  },
+  {
+    "id": "synthetic-3",
+    "data": {
+      "image": "https://media.eltiempo.pe/ejemplo/lluvia-3.webp",
+      "title": "Ejemplo: suspenden clases por aniegos",
+      "published": "2026-11-28T00:00:00.000Z",
+      "author": "Redacción de ejemplo",
+      "leader": "Ejemplo sintético para pruebas. Las precipitaciones provocan aniegos en un campus y se suspenden las clases presenciales.",
+      "postUrl": "https://eltiempo.pe/local/ejemplo-sintetico-suspenden-clases/"
+    },
+    "relevanceScore": 10,
+    "matchedCategories": [
+      "CLIMA_LLUVIAS",
+      "INUNDACIONES_HIDROLOGIA"
+    ],
+    "matchedKeywords": [
+      "precipitaciones",
+      "diluvio",
+      "aniegos"
+    ],
+    "locations": [
+      "piura"
+    ]
+  },
+  {
+    "id": "synthetic-4",
+    "data": {
+      "image": "https://elregionalpiura.com.pe/images/ejemplo/aislado.jpg",
+      "title": "Ejemplo: centro poblado queda aislado por las lluvias",
+      "published": "2026-11-28T00:00:00.000Z",
+      "author": "Redacción de ejemplo",
+      "leader": "Ejemplo sintético para pruebas. Un centro poblado queda aislado tras la caída de un tramo de carretera y sus autoridades solicitan apoyo.",
+      "postUrl": "https://elregionalpiura.com.pe/index.php/ejemplo/ejemplo-sintetico-centro-poblado-aislado"
+    },
+    "relevanceScore": 7,
+    "matchedCategories": [
+      "CLIMA_LLUVIAS",
+      "IMPACTO_SERVICIOS_INFRAESTRUCTURA"
+    ],
+    "matchedKeywords": [
+      "lluvias",
+      "aislado",
+      "emergencia"
+    ],
+    "locations": [
+      "piura",
+      "morropon",
+      "chulucanas"
+    ]
+  },
+  {
+    "id": "synthetic-5",
+    "data": {
+      "image": "https://elregionalpiura.com.pe/images/ejemplo/preparacion.jpg",
+      "title": "Ejemplo: refuerzan la preparación ante un posible Fenómeno El Niño",
+      "published": "2026-11-28T00:00:00.000Z",
+      "author": "Redacción de ejemplo",
+      "leader": "Ejemplo sintético para pruebas. Se refuerza la preparación de centros poblados ante lluvias intensas, huaicos y deslizamientos asociados a un posible Fenómeno El Niño.",
+      "postUrl": "https://elregionalpiura.com.pe/index.php/ejemplo/ejemplo-sintetico-preparacion-fenomeno-el-nino"
+    },
+    "relevanceScore": 17,
+    "matchedCategories": [
+      "CLIMA_LLUVIAS",
+      "FENOMENO_NINO",
+      "DESASTRES_GEOLOGICOS_COSTEROS"
+    ],
+    "matchedKeywords": [
+      "lluvias",
+      "fenomeno el nino",
+      "el nino",
+      "huaicos",
+      "deslizamiento"
+    ],
+    "locations": [
+      "piura",
+      "ayabaca",
+      "huancabamba"
+    ]
+  }
+]

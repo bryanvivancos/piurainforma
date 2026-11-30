@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Skeleton } from "@/components/ui/skeleton";
-import { hasActiveFilters, PAGE_SIZE, parseFilters, type RawSearchParams } from "../filters";
+import { hasActiveFilters, parseFilters, type RawSearchParams } from "../filters";
 import { getArticles } from "../queries";
 import { ArticleCard } from "./article-card";
 import { Pagination } from "./pagination";
-import { SearchForm } from "./search-form";
 
 export async function NewsSection({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   const filters = parseFilters(await searchParams);
@@ -15,35 +14,34 @@ export async function NewsSection({ searchParams }: { searchParams: Promise<RawS
   const filtered = hasActiveFilters(filters);
 
   return (
-    <div className="space-y-4">
-      <SearchForm filters={filters} />
-
-      <section aria-labelledby="results-heading">
-        <h2 id="results-heading" className="text-sm text-muted-foreground">
+    <section aria-labelledby="results-heading" className="space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-lg bg-surface-high/60 px-4 py-3">
+        <h2 id="results-heading" className="text-lg font-semibold text-brand">
           {total === 1 ? "1 noticia" : `${total} noticias`}
           {filtered && " con los filtros seleccionados"}
         </h2>
+        <p className="text-sm text-muted-foreground">Ordenadas por fecha de publicación</p>
+      </div>
 
-        {items.length === 0 ? (
-          <EmptyState outOfRange={outOfRange} filtered={filtered} />
-        ) : (
-          <>
-            <div>
-              {items.map((article) => (
-                <ArticleCard key={article.id} article={article} now={now} />
-              ))}
-            </div>
-            <Pagination filters={filters} totalPages={Math.ceil(total / PAGE_SIZE)} />
-          </>
-        )}
-      </section>
-    </div>
+      {items.length === 0 ? (
+        <EmptyState outOfRange={outOfRange} filtered={filtered} />
+      ) : (
+        <>
+          <div className="space-y-3">
+            {items.map((article, index) => (
+              <ArticleCard key={article.id} article={article} now={now} featured={index === 0 && filters.pagina === 1} />
+            ))}
+          </div>
+          <Pagination filters={filters} total={total} />
+        </>
+      )}
+    </section>
   );
 }
 
 function EmptyState({ outOfRange, filtered }: { outOfRange: boolean; filtered: boolean }) {
   return (
-    <div className="mt-4 space-y-2 rounded-md border border-dashed p-6 text-sm">
+    <div className="space-y-2 rounded-xl border border-dashed p-6 text-sm">
       <p className="font-medium">
         {outOfRange
           ? "Esta página no existe."
@@ -66,14 +64,13 @@ function EmptyState({ outOfRange, filtered }: { outOfRange: boolean; filtered: b
 
 export function NewsFallback() {
   return (
-    <div className="space-y-4" aria-busy="true">
+    <div className="space-y-3" aria-busy="true">
       <p className="sr-only" role="status">
         Cargando noticias…
       </p>
-      <Skeleton className="h-9 w-full" />
-      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-12 w-full rounded-lg" />
       {[0, 1, 2].map((i) => (
-        <div key={i} className="space-y-2 border-b py-5">
+        <div key={i} className="space-y-2 rounded-lg bg-surface p-5">
           <Skeleton className="h-4 w-48" />
           <Skeleton className="h-6 w-full" />
           <Skeleton className="h-4 w-5/6" />

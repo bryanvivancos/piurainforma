@@ -10,6 +10,8 @@
   --font-sans: var(--font-sans);
   --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
+  --color-surface: var(--surface);
+  --color-surface-high: var(--surface-high);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -83,6 +85,8 @@
   --ring: #0f766e;
   --brand: #00635c;
   --brand-foreground: #ffffff;
+  --surface: #f4f2ee;
+  --surface-high: #eae7e1;
   --highlight: #b45a37;
   --highlight-foreground: #ffffff;
   --warning: #fffbeb;
@@ -125,6 +129,8 @@
   --ring: #5ec2b6;
   --brand: #3ba99c;
   --brand-foreground: #0d1514;
+  --surface: #182321;
+  --surface-high: #202e2b;
   --highlight: #e08a66;
   --highlight-foreground: #0d1514;
   --warning: #2a1e08;

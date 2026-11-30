@@ -70,7 +70,7 @@ export async function getArticles(filters: Filters): Promise<ArticlePage> {
   };
 }
 
-export type Freshness = { lastSuccessAt: string | null; latestNewsDate: string | null };
+export type Freshness = { lastSuccessAt: string | null; latestNewsDate: string | null; totalArticles: number };
 
 export async function getFreshness(): Promise<Freshness> {
   "use cache";
@@ -78,7 +78,7 @@ export async function getFreshness(): Promise<Freshness> {
   cacheTag(ARTICLES_CACHE_TAG);
 
   const supabase = createReadClient();
-  const [run, latest] = await Promise.all([
+  const [run, latest, total] = await Promise.all([
     supabase
       .from("ingestion_runs")
       .select("received_at")
@@ -92,11 +92,45 @@ export async function getFreshness(): Promise<Freshness> {
       .order("sort_date", { ascending: false })
       .limit(1)
       .maybeSingle(),
+    supabase.from("articles").select("id", { count: "exact", head: true }),
   ]);
   if (run.error) throw new Error(`Failed to load collection status: ${run.error.message}`);
   if (latest.error) throw new Error(`Failed to load latest article: ${latest.error.message}`);
+  if (total.error) throw new Error(`Failed to count articles: ${total.error.message}`);
 
-  return { lastSuccessAt: run.data?.received_at ?? null, latestNewsDate: latest.data?.sort_date ?? null };
+  return {
+    lastSuccessAt: run.data?.received_at ?? null,
+    latestNewsDate: latest.data?.sort_date ?? null,
+    totalArticles: total.count ?? 0,
+  };
+}
+
+export type SourceCount = { name: string; websiteUrl: string; articles: number };
+
+/** Active sources with the real number of stored articles per source. */
+export async function getSourceCounts(): Promise<SourceCount[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(ARTICLES_CACHE_TAG);
+
+  const supabase = createReadClient();
+  const { data: sources, error } = await supabase
+    .from("sources")
+    .select("id, name, website_url")
+    .eq("is_active", true)
+    .order("name");
+  if (error) throw new Error(`Failed to load sources: ${error.message}`);
+
+  return Promise.all(
+    sources.map(async (source) => {
+      const { count, error: countError } = await supabase
+        .from("articles")
+        .select("id", { count: "exact", head: true })
+        .eq("source_id", source.id);
+      if (countError) throw new Error(`Failed to count articles of ${source.name}: ${countError.message}`);
+      return { name: source.name, websiteUrl: source.website_url, articles: count ?? 0 };
+    }),
+  );
 }
 
 export type Source = { name: string; websiteUrl: string };

@@ -11,7 +11,19 @@ const longDateTime = new Intl.DateTimeFormat("es-PE", {
   timeZone: TIME_ZONE,
 });
 
+const limaLongDate = new Intl.DateTimeFormat("es-PE", { dateStyle: "full", timeZone: TIME_ZONE });
+
 const utcDay = (isoDate: string) => Date.parse(`${isoDate}T00:00:00Z`);
+
+/** Current calendar day in Lima as YYYY-MM-DD. */
+export function limaToday(now: Date): string {
+  return limaDay.format(now);
+}
+
+/** "sábado, 28 de noviembre de 2026" in Lima time. */
+export function formatLongDateLima(now: Date): string {
+  return limaLongDate.format(now);
+}
 
 /** "28 de noviembre de 2026" for a YYYY-MM-DD value (no timezone shift). */
 export function formatDate(isoDate: string): string {

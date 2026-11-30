@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLabel, formatDate, formatDateTime, isCollectionDelayed, timeAgo } from "./dates";
+import { ageLabel, formatDate, formatDateTime, formatLongDateLima, isCollectionDelayed, limaToday, timeAgo } from "./dates";
 
 // 2026-11-29T02:00Z is still Nov 28 in Lima (UTC-5).
 const NOW = new Date("2026-11-29T02:00:00Z");
@@ -13,6 +13,13 @@ describe("ageLabel (Lima calendar)", () => {
 
   it("returns null for future dates", () => {
     expect(ageLabel("2026-11-29", NOW)).toBeNull();
+  });
+});
+
+describe("limaToday / formatLongDateLima", () => {
+  it("uses the Lima calendar day, not UTC", () => {
+    expect(limaToday(NOW)).toBe("2026-11-28");
+    expect(formatLongDateLima(NOW)).toBe("sábado, 28 de noviembre de 2026");
   });
 });
 

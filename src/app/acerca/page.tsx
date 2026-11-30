@@ -27,7 +27,7 @@ const link = "font-medium text-primary underline underline-offset-4";
 
 export default function AboutPage() {
   return (
-    <article className="max-w-none space-y-8 leading-relaxed">
+    <article className="mx-auto max-w-3xl space-y-8 leading-relaxed">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Acerca de Piura Informa</h1>
         <p className="text-muted-foreground">

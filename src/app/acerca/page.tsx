@@ -96,6 +96,17 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section aria-labelledby="privacidad" className="space-y-3">
+        <h2 id="privacidad" className="text-xl font-semibold">
+          Privacidad
+        </h2>
+        <p>
+          Medimos las visitas con Vercel Web Analytics, una herramienta de estadísticas agregadas que no usa cookies
+          ni identifica a las personas. Solo registra qué páginas se visitan: no enviamos lo que escribes en el
+          buscador ni los filtros que aplicas.
+        </p>
+      </section>
+
       <section aria-labelledby="oficiales" className="space-y-3">
         <h2 id="oficiales" className="text-xl font-semibold">
           Canales oficiales

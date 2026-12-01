@@ -135,6 +135,8 @@ export function SearchForm({ filters, today }: { filters: Filters; today: string
           <Link
             key={quick.label}
             href={quick.href}
+            // Every pill is a distinct query string of the same dynamic page: skip viewport prefetching.
+            prefetch={false}
             aria-current={quick.active ? "true" : undefined}
             className={
               quick.active

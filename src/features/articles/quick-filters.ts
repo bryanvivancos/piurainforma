@@ -19,7 +19,8 @@ export function buildQuickFilters(filters: Filters, today: string): QuickFilter[
     { label: "Toda la región", href: link(filters, { zona: undefined }), active: !filters.zona },
     ...ZONES.map(({ label, code }) => ({
       label,
-      href: link(filters, { zona: code }),
+      // Pressing the active zone again clears it (back to "Toda la región").
+      href: link(filters, { zona: filters.zona === code ? undefined : code }),
       active: filters.zona === code,
     })),
     {

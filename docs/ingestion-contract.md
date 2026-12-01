@@ -44,8 +44,22 @@ Por compatibilidad, también se acepta un arreglo de artículos sin el objeto `a
 | `data.leader`, `data.author`, `data.image` | Opcionales. El extracto se recorta a 300 caracteres. La imagen solo se guarda si es `https` y del dominio del medio. |
 | `relevanceScore` | Entero de 0 a 10 000. Relevancia temática, no gravedad. |
 | `matchedCategories`, `matchedKeywords`, `locations` | Opcionales (`[]`). Como máximo 20 categorías y 50 elementos en las demás listas. |
-| `id` | Informativo. No se usa para deduplicar porque no es estable. |
+| `id` | Informativo; se guarda como `external_id`. Prefijos usados por el recopilador: `elTiempo:<id>`, `elRegional:<id>`, `laHora:<id>`. No se usa para deduplicar ni para identificar el medio. |
 | Otros campos | Se ignoran. |
+
+## Medios registrados
+
+El medio se identifica por el **dominio de `postUrl`** (o un subdominio), no por el prefijo de `id`. Una URL de un dominio no registrado se rechaza con `unknown_source`.
+
+| Medio | Dominio | Imágenes / extractos |
+|---|---|---|
+| El Tiempo | `eltiempo.pe` | desactivados |
+| El Regional Piura | `elregionalpiura.com.pe` | desactivados |
+| Diario La Hora | `lahora.pe` | desactivados |
+
+Un medio nuevo se registra con una migración que inserta en `sources`; el sitio lo muestra solo en "Fuentes monitoreadas" y "Acerca".
+
+Un lote vacío (`{"articles": []}`) es válido: responde `200` y registra una ejecución `success` con `received = 0`, útil como señal de vida.
 
 Límites: 1 MB por petición y 200 artículos por lote.
 

@@ -32,7 +32,7 @@ select throws_ok(
 );
 
 -- Seed
-select is((select count(*)::int from public.sources where is_active), 2, 'two active seeded sources');
+select is((select count(*)::int from public.sources where is_active), 3, 'three active seeded sources');
 select is((select count(*)::int from public.sources where allow_images), 0, 'images disabled by default');
 select is((select count(*)::int from public.sources where allow_excerpts), 0, 'excerpts disabled by default');
 

@@ -5,6 +5,7 @@ import { processBatch, type ActiveSource } from "./batch";
 const sources: ActiveSource[] = [
   { id: 1, domain: "eltiempo.pe" },
   { id: 2, domain: "elregionalpiura.com.pe" },
+  { id: 3, domain: "lahora.pe" },
 ];
 
 function article(overrides: { data?: Record<string, unknown>; [key: string]: unknown } = {}) {
@@ -211,5 +212,40 @@ describe("in-batch deduplication", () => {
     expect(result.rows.find((r) => r.original_url === "https://eltiempo.pe/dup")!.description).toBe(
       "Completo",
     );
+  });
+});
+
+describe("multiple sources", () => {
+  it("resolves each article to its source by domain, whatever the external id prefix", () => {
+    const result = ok({
+      articles: [
+        article({ id: "elTiempo:10", data: { postUrl: "https://eltiempo.pe/local/a" } }),
+        article({ id: "elRegional:11", data: { postUrl: "https://elregionalpiura.com.pe/index.php/b" } }),
+        article({ id: "laHora:12", data: { postUrl: "https://lahora.pe/piura/c/?utm_source=fb" } }),
+        article({ id: "laHora:13", data: { postUrl: "https://www.lahora.pe/piura/d" } }),
+      ],
+    });
+    expect(result.rejected).toEqual([]);
+    expect(result.rows.map((r) => [r.source_id, r.external_id, r.original_url])).toEqual([
+      [1, "elTiempo:10", "https://eltiempo.pe/local/a"],
+      [2, "elRegional:11", "https://elregionalpiura.com.pe/index.php/b"],
+      [3, "laHora:12", "https://lahora.pe/piura/c"],
+      [3, "laHora:13", "https://www.lahora.pe/piura/d"],
+    ]);
+  });
+
+  it("keeps the image URL of the new source (display is gated later by allow_images)", () => {
+    const result = ok([article({ data: { postUrl: "https://lahora.pe/x", image: "https://lahora.pe/a.jpg" } })]);
+    expect(result.rows[0].image_url).toBe("https://lahora.pe/a.jpg");
+  });
+
+  it("rejects look-alike domains of the new source", () => {
+    const result = ok([article({ data: { postUrl: "https://notlahora.pe/x" } })]);
+    expect(result.rows).toEqual([]);
+    expect(result.rejected).toEqual([{ index: 0, reason: "unknown_source" }]);
+  });
+
+  it("keeps empty batches valid with three sources", () => {
+    expect(ok([])).toEqual({ ok: true, received: 0, rows: [], rejected: [] });
   });
 });
